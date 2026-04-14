@@ -1,0 +1,24 @@
+import pandas as pd
+import numpy as np
+
+np.random.seed(42)
+
+data = pd.DataFrame({
+    "temperature": np.random.normal(70, 10, 1000),
+    "vibration": np.random.normal(3, 1, 1000),
+    "current": np.random.normal(10, 2, 1000),
+})
+
+# Failure logic (simulate real-world behavior)
+data["failure"] = (
+    (data["temperature"] > 85) |
+    (data["vibration"] > 5) |
+    (data["current"] > 15)
+).astype(int)
+
+# Save dataset
+data.to_csv("AI-Predictive-Maintenance-IoT/data/sensor_data.csv", index=False)
+
+print("✅ Dataset created!")
+data.head()
+
